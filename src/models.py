@@ -18,7 +18,7 @@ class User(db.Model):
     register_date: Mapped[str] = mapped_column(String(10), nullable=False)
 
     # Relationships
-    favorite_characters: Mapped["Favorite_character"] = relationship(back_populates="user")
+    favorite_characters: Mapped[list["Favorite_character"]] = relationship(back_populates="user")
     favorite_planets: Mapped[list["Favorite_planet"]] = relationship(back_populates="user")
 
     def serialize(self):
